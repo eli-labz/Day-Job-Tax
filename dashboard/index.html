@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day Job Tax — Session Dashboard</title>
+<style>
+  :root { --bg:#0b1020; --card:#141a2e; --fg:#e6e9f2; --muted:#8b93ad; --accent:#4da3ff; --ok:#3ccf91; --bad:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--fg); padding:32px; }
+  header { display:flex; align-items:center; gap:16px; margin-bottom:24px; }
+  header img { width:56px; height:56px; border-radius:50%; }
+  h1 { font-size:22px; margin:0; } .muted { color:var(--muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border-radius:12px; padding:20px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-top:10px; }
+  input { width:100%; padding:8px; border-radius:6px; border:1px solid #2a3350; background:#0f1426; color:var(--fg); }
+  .big { font-size:40px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .bar { height:10px; background:#2a3350; border-radius:5px; overflow:hidden; margin-top:8px; }
+  .bar > div { height:100%; background:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/eli-labz-logo.png" alt="ELI Labz">
+  <div><h1>Day Job Tax — Session Calculator</h1>
+  <div class="muted">Modeled values only. Formulas from the ELI Labz white paper.</div></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <strong>Session times (minutes)</strong>
+    <label>Human-only baseline T₀<input id="t0" type="number" value="480"></label>
+    <label>Human execution Tₕ<input id="th" type="number" value="240"></label>
+    <label>Coordination T꜀<input id="tc" type="number" value="10"></label>
+    <label>Verification Tᵥ<input id="tv" type="number" value="10"></label>
+    <label>Correction Tᵣ<input id="tr" type="number" value="4"></label>
+    <label>Hourly labor cost ($)<input id="rate" type="number" value="60"></label>
+    <label>Agent operating cost ($/day)<input id="cost" type="number" value="10"></label>
+  </div>
+  <div class="card">
+    <div class="muted">Day Job Tax</div>
+    <div class="big" id="djt">–</div>
+    <div class="bar"><div id="djtbar"></div></div>
+    <div class="muted" id="gate"></div>
+  </div>
+  <div class="card">
+    <div class="muted">Labor recovered</div>
+    <div class="big" id="rec">–</div>
+    <div class="muted" id="hours"></div>
+  </div>
+  <div class="card">
+    <div class="muted">Net modeled value</div>
+    <div class="big" id="val">–</div>
+    <div class="muted" id="annual"></div>
+  </div>
+</div>
+<script>
+  const $ = id => document.getElementById(id);
+  const num = id => parseFloat($(id).value) || 0;
+  function update() {
+    const t0 = num('t0'), human = num('th') + num('tc') + num('tv') + num('tr');
+    if (t0 <= 0) { $('djt').textContent = 'undefined'; $('gate').textContent = 'Baseline must be > 0'; return; }
+    const djt = 100 * human / t0, hrs = (t0 - human) / 60;
+    const daily = hrs * num('rate') - num('cost');
+    $('djt').textContent = djt.toFixed(2) + '%';
+    $('djt').className = 'big ' + (djt <= 55 ? 'ok' : 'bad');
+    $('djtbar').style.width = Math.min(djt, 100) + '%';
+    $('gate').textContent = djt <= 55 ? 'Meets ≤55% target' : 'Above ≤55% target';
+    $('rec').textContent = (100 - djt).toFixed(2) + '%';
+    $('hours').textContent = hrs.toFixed(2) + ' hours recovered';
+    $('val').textContent = '$' + daily.toFixed(2) + '/day';
+    $('val').className = 'big ' + (daily > 0 ? 'ok' : 'bad');
+    $('annual').textContent = '$' + (daily * 250).toLocaleString(undefined,{maximumFractionDigits:0}) + ' / year (250 days)';
+  }
+  document.querySelectorAll('input').forEach(i => i.addEventListener('input', update));
+  update();
+</script>
+</body>
+</html>

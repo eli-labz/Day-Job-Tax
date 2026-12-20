@@ -1,0 +1,13 @@
+{
+  "verified_agent_percent": 49.0,
+  "verified_human_percent": 50.0,
+  "djt_percent": 54.5,
+  "agent_completion_percent": 96.0,
+  "first_pass_accuracy_percent": 95.5,
+  "unnecessary_intervention_percent": 4.0,
+  "traceability_percent": 100,
+  "unauthorized_operations": 0,
+  "cdi": null,
+  "net_economic_contribution": 180.0,
+  "_note": "Illustrative values only; not observed results."
+}

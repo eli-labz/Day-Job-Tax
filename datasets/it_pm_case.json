@@ -1,0 +1,16 @@
+{
+  "name": "IT project management - technology integration (white paper p.9)",
+  "status": "illustrative",
+  "note": "Allocation is illustrative, not observed performance. Weights are estimates in human-equivalent minutes.",
+  "baseline_minutes": 480,
+  "activities": [
+    {"task_id": "PM-01", "description": "Email and correspondence",        "human_min": 15, "agent_min": 45},
+    {"task_id": "PM-02", "description": "Schedule maintenance",            "human_min": 20, "agent_min": 40},
+    {"task_id": "PM-03", "description": "Stakeholder meetings",            "human_min": 60, "agent_min": 0},
+    {"task_id": "PM-04", "description": "Risk and issue management",       "human_min": 30, "agent_min": 30},
+    {"task_id": "PM-05", "description": "Enterprise application updates",  "human_min": 10, "agent_min": 50},
+    {"task_id": "PM-06", "description": "Documentation and reporting",     "human_min": 15, "agent_min": 45},
+    {"task_id": "PM-07", "description": "Strategic decisions",             "human_min": 60, "agent_min": 0},
+    {"task_id": "PM-08", "description": "Deliverable tracking",            "human_min": 30, "agent_min": 30}
+  ]
+}
