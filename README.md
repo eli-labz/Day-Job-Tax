@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="assets/eli-labz-logo.png" alt="ELI Labz" width="180">
+<img width="1344" height="756" alt="djt" src="https://github.com/user-attachments/assets/3b6621c2-aa62-4e89-8263-b7f56ac5e8e7" />
+
 </p>
 
 # Day-Job-Tax
