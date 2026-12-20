@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this framework, please cite it as below."
+title: "Day Job Tax: Human and AI Digital Economic Labor"
+abstract: >-
+  A framework for prompt-driven, verified 50/50 Computer-Use collaboration,
+  economic accounting and cognitive debt measurement.
+type: software
+authors:
+  - family-names: Mesa
+    given-names: Darrell
+    affiliation: ELI Labz
+version: 0.1.0
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/eli-labz/Day-Job-Tax"
+url: "https://eli-labz.com"
+keywords:
+  - human-AI collaboration
+  - computer use
+  - digital labor
+  - productivity measurement
+  - cognitive debt

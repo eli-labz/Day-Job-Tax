@@ -1,0 +1,41 @@
+# Empirical demonstration protocol template (white paper p.17)
+# Copy to experiments/<experiment_id>.yaml and fill in BEFORE running.
+
+experiment_id: EXP-0001
+status: draft            # draft | preregistered | running | complete | abandoned
+hypothesis: >-
+  Human + agent collaboration reduces active human labor versus human-only
+  while maintaining non-inferior deliverable quality.
+
+conditions:
+  human_only:
+    workload_minutes: 60
+  human_plus_agent:
+    human_minutes: 30
+    agent_minutes: 30
+
+task_set:
+  dataset: datasets/it_pm_case.json
+  matched_sets: true
+  counterbalanced_order: true
+
+participants:
+  n: UNKNOWN             # determine from pilot variability and a predefined meaningful difference
+  inclusion: relevant professional competence
+  consent_form: UNKNOWN
+
+measurement:
+  - active_human_labor_min
+  - elapsed_time_min
+  - overhead_min          # coordination + verification + correction
+  - operating_cost_usd
+  - quality_score         # independent assessor, frozen criteria
+  - cdi                   # experimental
+
+analysis:
+  paired_comparison: true
+  non_inferiority_margin: UNKNOWN
+  report: [n, central_tendency, variation, confidence_intervals, exclusions_with_reasons]
+  include_failed_sessions: true
+
+acceptance_gates: benchmarks/acceptance_gates.py
